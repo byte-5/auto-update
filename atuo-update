@@ -1,0 +1,163 @@
+#!/bin/bash
+
+CYAN='\033[0;36'
+RED='\033[0;31m'
+YELLOW='\033[0;33m'
+GREEN='\033[0;32m'
+BLUE='\033[0;34m'
+reset='\033[0m'
+
+echo -e "${BLUE}	==========================================================================================	${reset}"
+echo -e "${BLUE}	=============================== Welcome To Atuo Update ===================================	${reset}"
+echo -e "${BLUE}	==========================================================================================	${reset}"
+
+echo
+echo
+
+#id -u
+
+id=$EUID
+
+if (( id == 0 )) ; then
+
+	echo -e "${GREEN}       +----------------------------------------------------------------------------------------+ ${reset}"
+	echo -e "${GREEN}       +------------------------------------ You Want To Update --------------------------------+ ${reset}"
+	echo -e "${GREEN}       +----------------------------------------------------------------------------------------+ ${reset}"
+
+
+
+        read -r -p "$(echo -e "${YELLOW}Enter Y/N/S: ${reset}")" input
+
+	if [[ "$input" == "y" || "$input" == "Y"  ]] ; then
+		echo
+		echo
+		echo -e "${BLUE}[+] Continue.......${reset}"
+	        #apt update
+		result=$?
+		if (( result  == 0 )) ; then
+			echo
+			echo
+
+			echo -e "${GREEN}[~] Completed......${reset}"
+
+			echo
+			echo
+
+	                echo -e "${YELLOW}	+----------------------------------------------------------------------------------------+	${reset}"
+	                echo -e "${YELLOW}	+--------------------------------- you Want To Upgrade ----------------------------------+      ${reset}"
+			echo -e "${YELLOW}	+----------------------------------------------------------------------------------------+	${reset}"
+
+
+	                echo
+	                echo
+
+	                read -r  -p "$(echo -e "${YELLOW}[?] Enter Y/N :- ${reset}")" input2
+
+	                if [[ "$input2" == "Y" || "$input2" == "y" ]] ; then
+				echo
+	                        echo -e "${BLUE}[+] Continue.........${reset}"
+	                        #apt upgrade -y
+				result2=$?
+				if (( result2 == 0 )) ; then
+					echo
+					echo
+					echo -e "${GREEN}[~] Completed......${reset} "
+
+				else
+					echo
+					echo -e "${YELLOW}[!] Upgrade Is Not Completed!!!!!${reset} "
+
+				fi
+
+	                elif [[ "$input2" == "N" || "$input2" == "n" ]] ; then
+				echo
+	                        echo -e "${YELLOW}[-] Upgrade Stoped!!!!!!${reset}"
+	                else
+				echo
+	                        echo -e "${RED}[!] Command Not Found!!!${reset}"
+
+	                fi
+		else
+			echo
+			echo -e "${YELLO}[!] Update is Not Completed!!!!!${reset} "
+
+	        fi
+
+	elif [[ "$input" == "n" || "$input" == "N" ]] ; then
+		echo
+		echo -e "${YELLOW}[-] Update Stoped!!!!!${reset} "
+
+	elif [[ "$input" == "s" || "$input" == "S" ]] ; then
+		echo
+		echo
+		echo -e "${GREEN} Update Is Skiped>>>>${reset}"
+		echo -e "${GREEN}       +----------------------------------------------------------------------------------------+         ${reset}"
+	        echo -e "${GREEN}       +--------------------------------- you Want To Upgrade ----------------------------------+         ${reset}"
+	        echo -e "${GREEN}       +----------------------------------------------------------------------------------------+         ${reset}"
+
+
+	        echo
+	        echo
+
+	        read -r  -p "$(echo -e "${YELLOW}[?] Enter Y/N :- ${reset}")" input2
+
+	        if [[ "$input2" == "Y" || "$input2" == "y" ]] ; then
+			echo
+			echo
+			echo -e "${BLUE}[+] Continue.........${reset}"
+	                #apt upgrade -y
+	                result2=$?
+	                if (( result2 == 0 )) ; then
+				echo
+	                        echo
+	                        echo -e "${GREEN}[~] Completed......${reset} "
+
+	                 else
+	                        echo -e "${RED}[!] Upgrade Is Not Completed!!!!!${reset} "
+
+			fi
+
+	         elif [[ "$input2" == "N" || "$input2" == "n" ]] ; then
+			 echo
+	                 echo -e "${RED}[-] Upgrade Stoped!!!!!!${reset}"
+	         else
+			echo
+	                echo -e "${RED}[!] Command Not Found!!!${reset}"
+
+	         fi
+
+
+	else
+		echo
+		echo -e "${RED}[!] Command Not Found!!!${reset}"
+	fi
+
+elif (( id != 0 )) ; then
+
+	read -r  -p "$(echo -e "${YELLOW}[?] Give Sudo Permision For This ???? Y/N :-${reset}")" answer
+
+	if [[ "$answer" == "Y" || "$answer" == "y" ]] ; then
+		echo
+		echo -e "${BLUE}[+] Continue...... ${reset}"
+		exec sudo --  bash "$0" "$@"
+
+	elif [[ "$answer" == "N" || "$answer" == "n" ]] ; then
+		echo
+		echo -e "${RED}[-] Parmission Denied!!!${reset} "
+		exit 1
+	else
+	        echo
+	        echo -e "${RED}[!] Command Not Found${reset}" 
+
+	fi
+
+fi
+
+
+echo
+echo
+
+echo -e  "${GREEN} Good Bye####${reset} "
+echo -e  "${BLUE} Builded By AnicSec${reset}"
+
+
