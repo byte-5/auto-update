@@ -23,7 +23,7 @@ A simple interactive Bash utility for managing package updates and upgrades on K
 Clone the repository:
 
 ```bash
-git clone https://github.com/AnikSec/auto-update.git
+git clone https://github.com/byte-5/auto-update.git
 ```
 
 Enter the project directory:
@@ -46,7 +46,14 @@ Run it:
 
 ## Screenshots
 
-Add screenshots of the terminal output in the `screenshots/` directory.
+### Welcome Screen
+![Welcome](screenshots/welcome.png)
+
+### Update Process
+![Update](screenshots/update.png)
+
+### Permission Handling
+![Permission](screenshots/permission.png)
 
 ## Disclaimer
 
